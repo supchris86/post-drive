@@ -41,7 +41,7 @@ internal class MailflareFileAttributeView(private val path: MailflarePath) : Bas
 
     @Throws(IOException::class)
     override fun readAttributes(): MailflareFileAttributes {
-        val item = MailflareClient.resolve(path.authority, path.names)
+        val item = MailflareClient.resolve(path.authority, path.driveNames)
         return MailflareFileAttributes.from(item, path)
     }
 

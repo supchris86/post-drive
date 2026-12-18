@@ -66,7 +66,7 @@ internal class MailflarePath : ByteStringListPath<MailflarePath> {
     val authority: MailflareAuthority get() = fileSystem.authority
 
     /** The folder and file names from the top of My Drive. */
-    val names: List<String> get() = (0 until nameCount).map { getName(it).toString() }
+    val driveNames: List<String> get() = (0 until nameCount).map { getName(it).toString() }
 
     private constructor(source: Parcel) : super(source) {
         fileSystem = source.readParcelable()!!

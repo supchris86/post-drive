@@ -105,7 +105,7 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
         val o = options.toOpenOptions()
         if (o.write || o.append) throw UnsupportedOperationException(StandardOpenOption.WRITE.toString())
         return io(p) {
-            val item = MailflareClient.resolve(p.authority, p.names) ?: throw FileNotFoundException(p.toString())
+            val item = MailflareClient.resolve(p.authority, p.driveNames) ?: throw FileNotFoundException(p.toString())
             if (item.isFolder) throw IOException("${item.name} is a folder")
             MailflareClient.download(p.authority, item.id)
         }
@@ -120,7 +120,7 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
         val o = set.toOpenOptions()
         if (o.append) throw UnsupportedOperationException(StandardOpenOption.APPEND.toString())
         return io(p) {
-            val existing = MailflareClient.resolveOrNull(p.authority, p.names)
+            val existing = MailflareClient.resolveOrNull(p.authority, p.driveNames)
             if (o.createNew && existing != null) throw FileAlreadyExistsException(p.toString())
             if (!(o.create || o.createNew) && existing == null) throw NoSuchFileException(p.toString())
             MailflareUpload.outputStream(p)
@@ -138,7 +138,7 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
         val o = options.toOpenOptions()
         if (attributes.isNotEmpty()) throw UnsupportedOperationException(attributes.contentToString())
         return io(p) {
-            val existing = MailflareClient.resolveOrNull(p.authority, p.names)
+            val existing = MailflareClient.resolveOrNull(p.authority, p.driveNames)
             if (o.write || o.append) {
                 if (o.createNew && existing != null) throw FileAlreadyExistsException(p.toString())
                 if (!(o.create || o.createNew) && existing == null) throw NoSuchFileException(p.toString())
@@ -156,7 +156,7 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
     override fun newDirectoryStream(directory: Path, filter: DirectoryStream.Filter<in Path>): DirectoryStream<Path> {
         val p = directory.mf()
         val paths: List<Path> = io(p) {
-            val folder = MailflareClient.folderId(p.authority, p.names)
+            val folder = MailflareClient.folderId(p.authority, p.driveNames)
             MailflareClient.list(p.authority, folder).map { p.resolve(it.name) }
         }
         return PathListDirectoryStream(paths, filter)
@@ -167,9 +167,9 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
         val p = directory.mf()
         if (attributes.isNotEmpty()) throw UnsupportedOperationException(attributes.contentToString())
         io(p) {
-            val name = p.names.lastOrNull() ?: throw FileAlreadyExistsException(p.toString())
-            if (MailflareClient.resolveOrNull(p.authority, p.names) != null) throw FileAlreadyExistsException(p.toString())
-            MailflareClient.createFolder(p.authority, MailflareClient.folderId(p.authority, p.names.dropLast(1)), name)
+            val name = p.driveNames.lastOrNull() ?: throw FileAlreadyExistsException(p.toString())
+            if (MailflareClient.resolveOrNull(p.authority, p.driveNames) != null) throw FileAlreadyExistsException(p.toString())
+            MailflareClient.createFolder(p.authority, MailflareClient.folderId(p.authority, p.driveNames.dropLast(1)), name)
         }
     }
 
@@ -181,7 +181,7 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
     override fun delete(path: Path) {
         val p = path.mf()
         io(p) {
-            val item = MailflareClient.resolve(p.authority, p.names) ?: throw IOException("Can't delete the top of Drive")
+            val item = MailflareClient.resolve(p.authority, p.driveNames) ?: throw IOException("Can't delete the top of Drive")
             MailflareClient.trash(p.authority, item)
         }
     }
@@ -210,7 +210,7 @@ object MailflareFileSystemProvider : FileSystemProvider(), PathObservableProvide
     override fun checkAccess(path: Path, vararg modes: AccessMode) {
         val p = path.mf()
         if (modes.toAccessModes().execute) throw UnsupportedOperationException(AccessMode.EXECUTE.toString())
-        io(p) { MailflareClient.resolve(p.authority, p.names) }
+        io(p) { MailflareClient.resolve(p.authority, p.driveNames) }
     }
 
     override fun <V : FileAttributeView> getFileAttributeView(path: Path, type: Class<V>, vararg options: LinkOption): V? {

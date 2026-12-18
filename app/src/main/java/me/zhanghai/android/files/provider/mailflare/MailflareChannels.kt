@@ -5,7 +5,7 @@
 
 package me.zhanghai.android.files.provider.mailflare
 
-import java8.nio.channels.NonWritableChannelException
+import java.nio.channels.NonWritableChannelException
 import me.zhanghai.android.files.app.application
 import me.zhanghai.android.files.provider.common.AbstractFileByteChannel
 import me.zhanghai.android.files.provider.mailflare.client.DriveItem
@@ -38,7 +38,7 @@ internal object MailflareUpload {
     fun commit(path: MailflarePath, temp: File) {
         try {
             val a = path.authority
-            val names = path.names
+            val names = path.driveNames
             val name = names.lastOrNull() ?: throw IOException("Can't write the top of Drive")
             val parentId = MailflareClient.folderId(a, names.dropLast(1))
             val old = MailflareClient.resolveOrNull(a, names)

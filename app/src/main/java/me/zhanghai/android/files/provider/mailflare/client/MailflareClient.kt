@@ -73,8 +73,8 @@ object MailflareClient {
 
     private fun key(a: MailflareAuthority, folderId: String?) = "${a.host}|${a.email}|${folderId ?: ""}"
 
-    fun forget(a: MailflareAuthority, folderId: String?) = synchronized(listings) { listings.remove(key(a, folderId)) }
-    fun forgetAll() = synchronized(listings) { listings.clear() }
+    fun forget(a: MailflareAuthority, folderId: String?) { synchronized(listings) { listings.remove(key(a, folderId)) } }
+    fun forgetAll() { synchronized(listings) { listings.clear() } }
 
     private fun origin(a: MailflareAuthority): HttpUrl = "https://${a.host}/".toHttpUrl()
 

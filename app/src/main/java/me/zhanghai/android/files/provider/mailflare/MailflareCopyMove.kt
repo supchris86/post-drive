@@ -16,16 +16,16 @@ internal object MailflareCopyMove {
     @Throws(IOException::class)
     fun copy(source: MailflarePath, target: MailflarePath, options: CopyOptions) {
         if (options.atomicMove) throw UnsupportedOperationException(StandardCopyOption.ATOMIC_MOVE.toString())
-        val from = MailflareClient.resolve(source.authority, source.names) ?: throw IOException("Can't copy the top of Drive")
-        val existing = MailflareClient.resolveOrNull(target.authority, target.names)
+        val from = MailflareClient.resolve(source.authority, source.driveNames) ?: throw IOException("Can't copy the top of Drive")
+        val existing = MailflareClient.resolveOrNull(target.authority, target.driveNames)
         if (existing != null) {
             if (source == target) { options.progressListener?.invoke(from.size); return }
             if (!options.replaceExisting) throw FileAlreadyExistsException(source.toString(), target.toString(), null)
         }
         if (from.isFolder) {
             if (existing != null) MailflareClient.trash(target.authority, existing)
-            val parent = MailflareClient.folderId(target.authority, target.names.dropLast(1))
-            MailflareClient.createFolder(target.authority, parent, target.names.last())
+            val parent = MailflareClient.folderId(target.authority, target.driveNames.dropLast(1))
+            MailflareClient.createFolder(target.authority, parent, target.driveNames.last())
             options.progressListener?.invoke(0)
             return
         }
@@ -40,20 +40,20 @@ internal object MailflareCopyMove {
     fun move(source: MailflarePath, target: MailflarePath, options: CopyOptions) {
         if (source.authority != target.authority) throw UnsupportedOperationException("Moving between Drives")
         val a = source.authority
-        val item = MailflareClient.resolve(a, source.names) ?: throw IOException("Can't move the top of Drive")
+        val item = MailflareClient.resolve(a, source.driveNames) ?: throw IOException("Can't move the top of Drive")
         if (source == target) { options.progressListener?.invoke(item.size); return }
-        val existing = MailflareClient.resolveOrNull(a, target.names)
+        val existing = MailflareClient.resolveOrNull(a, target.driveNames)
         if (existing != null) {
             if (!options.replaceExisting) throw FileAlreadyExistsException(source.toString(), target.toString(), null)
             MailflareClient.trash(a, existing)
         }
-        val newParent = MailflareClient.folderId(a, target.names.dropLast(1))
+        val newParent = MailflareClient.folderId(a, target.driveNames.dropLast(1))
         var moved = item
         if (newParent != item.parentId) {
             MailflareClient.move(a, item, newParent)
             moved = item.copy(parentId = newParent)
         }
-        val newName = target.names.last()
+        val newName = target.driveNames.last()
         if (newName != item.name) MailflareClient.rename(a, moved, newName)
         options.progressListener?.invoke(item.size)
     }
