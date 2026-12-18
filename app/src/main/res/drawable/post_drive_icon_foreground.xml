@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Post Drive: a cloud holding a folder. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M74.5,51.5C73,43.6 66.1,37.6 57.8,37.6c-6.6,0 -12.3,3.7 -15.2,9.2c-6.9,0.7 -12.3,6.6 -12.3,13.7c0,7.6 6.2,13.8 13.8,13.8h29.9c6.3,0 11.5,-5.2 11.5,-11.5c0,-6.1 -4.7,-11 -10.7,-11.4z" />
+    <path android:fillColor="#FFB3330C" android:pathData="M45,54h7l2.5,2.5H63a1.5,1.5 0 0 1 1.5,1.5v8.5a1.5,1.5 0 0 1 -1.5,1.5H45a1.5,1.5 0 0 1 -1.5,-1.5V55.5A1.5,1.5 0 0 1 45,54z" />
+</vector>

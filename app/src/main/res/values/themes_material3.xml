@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2021 Hai Zhang <dreaming.in.code.zh@gmail.com>
+  ~ All Rights Reserved.
+  -->
+
+<resources>
+
+    <!-- Post Drive: Material 3 Expressive, in Post's orange. -->
+    <style name="Platform.V23.Theme.MaterialFiles.Material3" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/post_primary</item>
+        <item name="colorOnPrimary">@color/post_on_primary</item>
+        <item name="colorPrimaryContainer">@color/post_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/post_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/post_inverse_primary</item>
+        <item name="colorSecondary">@color/post_secondary</item>
+        <item name="colorOnSecondary">@color/post_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/post_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/post_on_secondary_container</item>
+        <item name="colorTertiary">@color/post_tertiary</item>
+        <item name="colorOnTertiary">@color/post_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/post_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/post_on_tertiary_container</item>
+        <item name="colorError">@color/post_error</item>
+        <item name="colorOnError">@color/post_on_error</item>
+        <item name="colorErrorContainer">@color/post_error_container</item>
+        <item name="colorOnErrorContainer">@color/post_on_error_container</item>
+        <item name="colorOnBackground">@color/post_on_background</item>
+        <item name="colorSurface">@color/post_surface</item>
+        <item name="colorOnSurface">@color/post_on_surface</item>
+        <item name="colorSurfaceVariant">@color/post_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/post_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/post_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/post_inverse_on_surface</item>
+        <item name="colorOutline">@color/post_outline</item>
+        <item name="colorOutlineVariant">@color/post_outline_variant</item>
+        <item name="colorSurfaceBright">@color/post_surface_bright</item>
+        <item name="colorSurfaceDim">@color/post_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/post_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/post_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/post_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/post_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/post_surface_container_highest</item>
+        <item name="colorPrimaryDark">@color/system_window_scrim_material3</item>
+        <item name="android:windowLightStatusBar">?isLightTheme</item>
+    </style>
+    <style name="Platform.Theme.MaterialFiles.Material3" parent="Platform.V23.Theme.MaterialFiles.Material3" />
+    <style name="Base.Theme.MaterialFiles.Material3" parent="Platform.Theme.MaterialFiles.Material3">
+
+        <item name="actionBarTheme">@style/ThemeOverlay.MaterialFiles.ActionBar</item>
+        <item name="actionBarPopupTheme">@style/ThemeOverlay.MaterialFiles.ActionBarPopup</item>
+        <item name="android:colorBackground">?colorSurface</item>
+        <item name="dropDownListViewStyle">@style/Widget.MaterialFiles.ListView.DropDown</item>
+        <!-- https://developer.android.com/training/tv/start/start#transition-color -->
+        <item name="android:windowAllowEnterTransitionOverlap">true</item>
+        <item name="android:windowAllowReturnTransitionOverlap">true</item>
+
+        <item name="colorAccent">?colorPrimary</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.Material3.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.Material3.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MaterialFiles.Material3.LargeComponent</item>
+        <item name="textAppearanceListItem">@style/TextAppearance.MaterialFiles.Material3.ListItem</item>
+        <item name="android:textAppearanceListItem">?textAppearanceListItem</item>
+        <item name="textAppearanceListItemSmall">@style/TextAppearance.MaterialFiles.Material3.ListItemSmall</item>
+        <item name="android:textAppearanceListItemSmall">?textAppearanceListItemSmall</item>
+        <item name="floatingActionButtonStyle">?floatingActionButtonSecondaryStyle</item>
+        <item name="materialCardViewStyle">@style/Widget.MaterialFiles.CardView</item>
+        <item name="navigationViewStyle">@style/Widget.MaterialFiles.Material3.NavigationView</item>
+        <item name="simpleMenuPreferenceStyle">@style/Preference.MaterialFiles.Material3.SimpleMenuPreference</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.MaterialFiles.Material3.SwitchPreferenceCompat</item>
+        <item name="tabStyle">@style/Widget.MaterialFiles.Material3.TabLayout</item>
+        <item name="textInputStyle">?textInputOutlinedStyle</item>
+        <item name="toolbarStyle">@style/Widget.MaterialFiles.Material3.Toolbar</item>
+        <item name="minTouchTargetSize">0dp</item>
+
+        <item name="colorAppBarSurface">?colorSurface</item>
+    </style>
+    <style name="Theme.MaterialFiles.Material3" parent="Base.Theme.MaterialFiles.Material3" />
+
+    <style name="Platform.V23.Theme.MaterialFiles.Material3.Translucent" parent="Theme.MaterialFiles.Material3">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Platform.Theme.MaterialFiles.Material3.Translucent" parent="Platform.V23.Theme.MaterialFiles.Material3.Translucent" />
+    <style name="Base.Theme.MaterialFiles.Material3.Translucent" parent="Platform.Theme.MaterialFiles.Material3.Translucent">
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.MaterialFiles.Material3.Translucent" parent="Base.Theme.MaterialFiles.Material3.Translucent" />
+
+    <style name="Platform.V23.Theme.MaterialFiles.Material3.Immersive" parent="Theme.Material3.DynamicColors.Dark.NoActionBar">
+        <item name="android:navigationBarColor">?colorPrimaryDark</item>
+
+        <item name="colorPrimaryDark">@color/dark_50_percent</item>
+    </style>
+    <style name="Platform.Theme.MaterialFiles.Material3.Immersive" parent="Platform.V23.Theme.MaterialFiles.Material3.Immersive" />
+    <style name="Base.Theme.MaterialFiles.Material3.Immersive" parent="Platform.Theme.MaterialFiles.Material3.Immersive">
+
+        <item name="actionBarTheme">@style/ThemeOverlay.MaterialFiles.ActionBar</item>
+        <item name="actionBarPopupTheme">@style/ThemeOverlay.MaterialFiles.ActionBarPopup</item>
+        <item name="android:colorBackground">?colorSurface</item>
+        <item name="dropDownListViewStyle">@style/Widget.MaterialFiles.ListView.DropDown</item>
+        <!-- https://developer.android.com/training/tv/start/start#transition-color -->
+        <item name="android:windowAllowEnterTransitionOverlap">true</item>
+        <item name="android:windowAllowReturnTransitionOverlap">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+
+        <item name="colorAccent">?colorPrimary</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.Material3.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.Material3.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MaterialFiles.Material3.LargeComponent</item>
+        <item name="textAppearanceListItem">@style/TextAppearance.MaterialFiles.Material3.ListItem</item>
+        <item name="android:textAppearanceListItem">?textAppearanceListItem</item>
+        <item name="textAppearanceListItemSmall">@style/TextAppearance.MaterialFiles.Material3.ListItemSmall</item>
+        <item name="android:textAppearanceListItemSmall">?textAppearanceListItemSmall</item>
+        <item name="floatingActionButtonStyle">?floatingActionButtonSecondaryStyle</item>
+        <item name="materialCardViewStyle">@style/Widget.MaterialFiles.CardView</item>
+        <item name="navigationViewStyle">@style/Widget.MaterialFiles.Material3.NavigationView</item>
+        <item name="simpleMenuPreferenceStyle">@style/Preference.MaterialFiles.Material3.SimpleMenuPreference</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.MaterialFiles.Material3.SwitchPreferenceCompat</item>
+        <item name="tabStyle">@style/Widget.MaterialFiles.Material3.TabLayout</item>
+        <item name="textInputStyle">?textInputOutlinedStyle</item>
+        <item name="toolbarStyle">@style/Widget.MaterialFiles.Material3.Toolbar</item>
+        <item name="minTouchTargetSize">0dp</item>
+
+        <item name="colorAppBarSurface">@color/dark_50_percent</item>
+    </style>
+    <style name="Theme.MaterialFiles.Material3.Immersive" parent="Base.Theme.MaterialFiles.Material3.Immersive" />
+
+    <style name="Theme.MaterialFiles.Material3.Black" />
+    <style name="Theme.MaterialFiles.Material3.Translucent.Black" />
+    <style name="Theme.MaterialFiles.Material3.Immersive.Black" />
+</resources>

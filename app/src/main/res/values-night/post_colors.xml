@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Post's orange as a full Material 3 scheme (seed #B3330C), as in Post, Post Calendar and Post Contacts. -->
+<resources>
+    <color name="post_primary">#FFFFB59A</color>
+    <color name="post_on_primary">#FF5C1900</color>
+    <color name="post_primary_container">#FF842400</color>
+    <color name="post_on_primary_container">#FFFFDBCF</color>
+    <color name="post_inverse_primary">#FFB3330C</color>
+    <color name="post_secondary">#FFE7BDB0</color>
+    <color name="post_on_secondary">#FF442A20</color>
+    <color name="post_secondary_container">#FF5D4035</color>
+    <color name="post_on_secondary_container">#FFFFDBCF</color>
+    <color name="post_tertiary">#FFD6C68D</color>
+    <color name="post_on_tertiary">#FF393005</color>
+    <color name="post_tertiary_container">#FF51461A</color>
+    <color name="post_on_tertiary_container">#FFF3E3A7</color>
+    <color name="post_error">#FFFFB4AB</color>
+    <color name="post_on_error">#FF690005</color>
+    <color name="post_error_container">#FF93000A</color>
+    <color name="post_on_error_container">#FFFFDAD6</color>
+    <color name="post_background">#FF1A110F</color>
+    <color name="post_on_background">#FFF1DFDA</color>
+    <color name="post_surface">#FF1A110F</color>
+    <color name="post_on_surface">#FFF1DFDA</color>
+    <color name="post_surface_variant">#FF53433F</color>
+    <color name="post_on_surface_variant">#FFD8C2BB</color>
+    <color name="post_inverse_surface">#FFF1DFDA</color>
+    <color name="post_inverse_on_surface">#FF392E2B</color>
+    <color name="post_outline">#FFA08C87</color>
+    <color name="post_outline_variant">#FF53433F</color>
+    <color name="post_surface_bright">#FF423733</color>
+    <color name="post_surface_dim">#FF1A110F</color>
+    <color name="post_surface_container_lowest">#FF140C0A</color>
+    <color name="post_surface_container_low">#FF231917</color>
+    <color name="post_surface_container">#FF271D1B</color>
+    <color name="post_surface_container_high">#FF322825</color>
+    <color name="post_surface_container_highest">#FF3D3230</color>
+</resources>
