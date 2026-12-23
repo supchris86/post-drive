@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shortcuts (4×2): a header with Drive and New folder, and a row of tiles for Search, Upload and Camera. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_rounded" android:orientation="vertical" android:padding="12dp">
+    <LinearLayout android:id="@+id/action_open" android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="4dp"
+            android:src="@drawable/widget_ic_drive" android:importantForAccessibility="no" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="10dp" android:text="@string/mailflare_drive" android:textColor="@color/widget_text"
+            android:textSize="18sp" android:maxLines="1" android:ellipsize="end" />
+        <ImageView android:id="@+id/action_new_folder" android:layout_width="64dp" android:layout_height="44dp"
+            android:background="@drawable/widget_primary_pill" android:scaleType="center"
+            android:src="@drawable/widget_ic_new_folder_on_primary" android:contentDescription="@string/widget_new_folder" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+        <ImageView android:id="@+id/action_search" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:background="@drawable/widget_tile" android:scaleType="center"
+            android:src="@drawable/widget_ic_search" android:contentDescription="@string/widget_search" />
+        <ImageView android:id="@+id/action_upload" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:background="@drawable/widget_tile" android:scaleType="center"
+            android:src="@drawable/widget_ic_upload" android:contentDescription="@string/widget_upload" />
+        <ImageView android:id="@+id/action_camera" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:background="@drawable/widget_tile" android:scaleType="center"
+            android:src="@drawable/widget_ic_camera" android:contentDescription="@string/widget_camera" />
+    </LinearLayout>
+</LinearLayout>

@@ -80,6 +80,8 @@ private fun initializeLiveDataObjects() {
     // Force initialization of LiveData objects so that it won't happen on a background thread.
     StorageVolumeListLiveData.value
     Settings.FILE_LIST_DEFAULT_DIRECTORY.value
+    // Post Drive: Mailflare Drive sign-ins are kept on their own too; restore any the storage list lost.
+    me.zhanghai.android.files.storage.MailflareSessionStore.heal()
 }
 
 private fun initializeCustomTheme() {

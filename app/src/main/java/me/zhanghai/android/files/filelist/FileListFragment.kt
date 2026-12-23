@@ -336,6 +336,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 path = Settings.FILE_LIST_DEFAULT_DIRECTORY.valueCompat
             }
             viewModel.resetTo(path)
+            // Post Drive: the widgets open Drive with search open, or the New folder dialog.
+            when (intent.getStringExtra(EXTRA_POST_DRIVE_ACTION)) {
+                POST_DRIVE_ACTION_SEARCH -> viewModel.isSearchViewExpanded = true
+                POST_DRIVE_ACTION_NEW_FOLDER -> binding.root.post { if (isAdded) showCreateDirectoryDialog() }
+            }
             if (pickOptions != null) {
                 viewModel.pickOptions = pickOptions
             }
@@ -1736,3 +1741,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
     }
 }
+
+/** Post Drive: what a widget asks the file list to do when it opens. */
+const val EXTRA_POST_DRIVE_ACTION = "com.post.drive.extra.ACTION"
+const val POST_DRIVE_ACTION_SEARCH = "search"
+const val POST_DRIVE_ACTION_NEW_FOLDER = "new_folder"

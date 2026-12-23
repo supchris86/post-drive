@@ -15,6 +15,11 @@ viewer and more. See [README-MaterialFiles.md](README-MaterialFiles.md) for Mate
 - **Mailflare Drive** as a storage of its own (`mailflare://`), first in the side menu. Sign in with your Mailflare
   email and password (and an authenticator code if your account asks for one). Mailflare keeps the sign-in for 30
   days; then Post Drive asks again. Your password isn't stored.
+- **Stays signed in**: the sign-in is kept on its own as well as in the side menu, so closing the app (or the system
+  clearing it) never signs you out. Mailflare ends a sign-in after 30 days; then Post Drive asks again.
+- **Widgets**: *Recent files* (your newest files and folders, tap to open), *Quick actions* (Drive in the middle with
+  Search, Upload, Camera and New folder around it), a *shortcut bar* and a *shortcuts* grid. Upload and Camera put
+  files straight into the top of My Drive. On Android 12 and later they follow your wallpaper's colors.
 - Files stream from Drive in ranges, so images, video and archives open without downloading everything first.
   Uploads go up in parts, as Mailflare's web app does, and an interrupted one picks up where it stopped.
 - Deleting moves files to **Mailflare Drive's trash**, where they can be restored for 30 days.

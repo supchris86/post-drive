@@ -422,6 +422,53 @@
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
+        <!-- Post Drive widgets -->
+        <activity
+            android:name="me.zhanghai.android.files.widget.DriveWidgetActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="com.post.drive.widget"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name="me.zhanghai.android.files.widget.DriveRecentService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <receiver
+            android:name="me.zhanghai.android.files.widget.DriveRecentWidget"
+            android:exported="true"
+            android:label="Drive: recent files">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_drive_recent" />
+        </receiver>
+        <receiver
+            android:name="me.zhanghai.android.files.widget.DriveQuickWidget"
+            android:exported="true"
+            android:label="Drive: quick actions">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_drive_quick" />
+        </receiver>
+        <receiver
+            android:name="me.zhanghai.android.files.widget.DriveBarWidget"
+            android:exported="true"
+            android:label="Drive: shortcut bar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_drive_bar" />
+        </receiver>
+        <receiver
+            android:name="me.zhanghai.android.files.widget.DriveGridWidget"
+            android:exported="true"
+            android:label="Drive: shortcuts">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_drive_grid" />
+        </receiver>
         <receiver android:name="me.zhanghai.android.files.filejob.FileJobReceiver" />
 
         <receiver android:name="me.zhanghai.android.files.ftpserver.FtpServerReceiver" />

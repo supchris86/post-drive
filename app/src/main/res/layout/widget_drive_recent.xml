@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recent files (resizable): header with Drive and Upload, then the newest files and folders in My Drive. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_rounded" android:orientation="vertical" android:padding="12dp">
+    <LinearLayout android:id="@+id/action_open" android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="4dp"
+            android:src="@drawable/widget_ic_drive" android:importantForAccessibility="no" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="10dp" android:text="@string/mailflare_drive" android:textColor="@color/widget_text"
+            android:textSize="18sp" android:maxLines="1" android:ellipsize="end" />
+        <ImageView android:id="@+id/action_upload" android:layout_width="64dp" android:layout_height="44dp"
+            android:background="@drawable/widget_primary_pill" android:scaleType="center"
+            android:src="@drawable/widget_ic_upload_on_primary" android:contentDescription="@string/widget_upload" />
+    </LinearLayout>
+    <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="8dp" android:divider="@null" android:dividerHeight="0dp" android:scrollbars="none" />
+    <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:padding="8dp" android:text="@string/widget_recent_empty"
+        android:textColor="@color/widget_text_secondary" android:textSize="14sp" />
+</LinearLayout>

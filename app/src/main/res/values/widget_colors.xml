@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Post Drive widgets: Post's orange (Android 12+ uses the wallpaper's colors instead, values-v31). -->
+<resources>
+    <color name="widget_bg">#FFFFE9DF</color>
+    <color name="widget_tile">#FFFFD8C8</color>
+    <color name="widget_primary">#FFB3330C</color>
+    <color name="widget_on_primary">#FFFFFFFF</color>
+    <color name="widget_on_bg">#FF7A2408</color>
+    <color name="widget_text">#FF231A16</color>
+    <color name="widget_text_secondary">#FF6B5B54</color>
+</resources>

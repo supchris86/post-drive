@@ -65,6 +65,7 @@ class MailflareSignInActivity : AppActivity() {
             binding.removeButton.setOnClickListener {
                 lifecycleScope.launch { MailflareSignIn.signOut(existing.authority.host, existing.session) }
                 Storages.remove(existing)
+                MailflareSessionStore.remove(existing.authority)
                 MailflareClient.forgetAll()
                 finish()
             }
@@ -129,6 +130,8 @@ class MailflareSignInActivity : AppActivity() {
     private fun done(authority: MailflareAuthority, token: String) {
         val old = args.drive ?: Settings.STORAGES.valueCompat.firstOrNull { it is MailflareDrive && it.authority == authority } as MailflareDrive?
         val drive = MailflareDrive(old?.id, old?.customName, authority, token)
+        MailflareSessionStore.save(authority, token)
+        me.zhanghai.android.files.widget.DriveRecentWidget.refresh(this)
         Storages.addOrReplace(drive)
         // Mailflare Drive first in the side menu.
         val index = Settings.STORAGES.valueCompat.indexOfFirst { it.id == drive.id }

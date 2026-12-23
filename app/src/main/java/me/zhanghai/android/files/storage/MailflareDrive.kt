@@ -51,6 +51,9 @@ class MailflareDrive(
 /** The session for each Drive, from its storage. */
 object MailflareDriveSessions : MailflareClient.Sessions {
     override fun token(authority: MailflareAuthority): String? =
-        Settings.STORAGES.valueCompat.firstOrNull { it is MailflareDrive && it.authority == authority }
-            ?.let { (it as MailflareDrive).session }?.ifEmpty { null }
+        MailflareSessionStore.token(authority)
+            ?: Settings.STORAGES.valueCompat.firstOrNull {
+                it is MailflareDrive && it.authority.host.equals(authority.host, true) &&
+                    it.authority.email.equals(authority.email, true)
+            }?.let { (it as MailflareDrive).session }?.ifEmpty { null }
 }

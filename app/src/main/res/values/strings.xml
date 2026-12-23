@@ -828,4 +828,22 @@
     <string name="mailflare_need_server">Enter your Mailflare server, like mail.example.com.</string>
     <string name="mailflare_need_password">Enter your password.</string>
     <string name="mailflare_need_code">Enter the code from your authenticator app.</string>
+    <!-- Post Drive widgets -->
+    <string name="widget_search">Search Drive</string>
+    <string name="widget_upload">Upload to Drive</string>
+    <string name="widget_camera">Take a photo for Drive</string>
+    <string name="widget_new_folder">New folder in Drive</string>
+    <string name="widget_quick_description">Drive with Search, Upload, Camera and New folder around it</string>
+    <string name="widget_bar_description">A row of Drive shortcuts</string>
+    <string name="widget_grid_description">Drive shortcuts with big buttons</string>
+    <string name="widget_recent_description">Your newest files and folders in Drive</string>
+    <string name="widget_recent_empty">Sign in to Mailflare Drive to see your files here.</string>
+    <string name="widget_file_modified">Modified %1$s</string>
+    <string name="widget_folder_modified">Folder · modified %1$s</string>
+    <string name="widget_no_camera">No camera app found.</string>
+    <string name="widget_upload_failed">Couldn\'t read those files.</string>
+    <plurals name="widget_uploading">
+        <item quantity="one">Uploading 1 file to Drive</item>
+        <item quantity="other">Uploading %1$d files to Drive</item>
+    </plurals>
 </resources>
