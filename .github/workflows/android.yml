@@ -8,6 +8,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,7 +29,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         run: ./gradlew :app:assembleDebug :app:assembleRelease :app:bundleRelease
+      - name: Attach the build to a draft release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -oE "versionName '[^']+'" app/build.gradle | head -1 | grep -oE "[0-9][0-9.]*[0-9]")
+          T="build-v$V"
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/
+          cp app/build/outputs/bundle/release/*.aab dist/
+          cp app/build/outputs/apk/debug/*.apk dist/
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --draft --title "Build $V" --notes "CI build of $V." --target "$GITHUB_SHA"
+          gh release upload "$T" dist/* --clobber
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: post-drive
           path: |
