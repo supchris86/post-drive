@@ -44,6 +44,10 @@
       ~ resizable.
       ~ TODO: Remove this attribute once Samsung respects the default value for it.
       -->
+    <queries>
+        <package android:name="com.post.email" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:banner="@drawable/banner"
@@ -178,6 +182,21 @@
             android:label="@string/mailflare_drive"
             android:theme="@style/Theme.MaterialFiles"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- "Sign in with Mailflare" comes back here from the browser. -->
+        <activity
+            android:name="me.zhanghai.android.files.storage.DriveSso$ReturnActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.post.drive" android:path="/sso" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name="me.zhanghai.android.files.storage.AddStorageDialogActivity"

@@ -821,6 +821,9 @@
     <string name="mailflare_code">Authenticator code</string>
     <string name="mailflare_code_helper">The 6-digit code from your authenticator app</string>
     <string name="mailflare_sign_in">Sign in</string>
+    <string name="mailflare_sso">Sign in with Mailflare</string>
+    <string name="mailflare_sso_post">Sign in through Post</string>
+    <string name="mailflare_sso_note">Opens Mailflare in your browser (works with passkeys). Enter your email first so Drive knows which Mailflare. Or use your password below.</string>
     <string name="mailflare_continue">Continue</string>
     <string name="mailflare_sign_in_note">Post Drive keeps Mailflare\'s sign-in, not your password. Mailflare ends it after 30 days; then Post Drive asks you to sign in again. Deleting a file moves it to Mailflare Drive\'s trash.</string>
     <string name="mailflare_remove">Remove from Post Drive</string>

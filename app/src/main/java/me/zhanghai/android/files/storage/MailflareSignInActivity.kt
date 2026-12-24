@@ -78,6 +78,30 @@ class MailflareSignInActivity : AppActivity() {
         }
         binding.serverEdit.setOnKeyListener { _, _, _ -> serverEdited = true; false }
         binding.signInButton.setOnClickListener { signIn() }
+
+        // Sign in with Mailflare: through Post (one tap), or approve in the browser.
+        lifecycleScope.launch { binding.ssoPostButton.isVisible = DriveSso.postSignedIn(this@MailflareSignInActivity) }
+        binding.ssoPostButton.setOnClickListener { sso { DriveSso.viaPost(this@MailflareSignInActivity) } }
+        binding.ssoButton.setOnClickListener {
+            val host = host()
+            if (!host.contains('.')) show(getString(R.string.mailflare_need_email))
+            else { show(null); DriveSso.begin(this, host) }
+        }
+        lifecycleScope.launch {
+            DriveSso.incoming.collect { uri -> if (uri != null) { DriveSso.incoming.value = null; sso { DriveSso.finish(this@MailflareSignInActivity, uri) } } }
+        }
+    }
+
+    private fun sso(get: suspend () -> DriveSso.Result) {
+        show(null); busy(true)
+        lifecycleScope.launch {
+            try {
+                val r = get()
+                done(MailflareAuthority(r.host, r.email), r.session)
+            } catch (e: DriveSso.Failure) {
+                show(e.message)
+            } finally { busy(false) }
+        }
     }
 
     private fun host(): String = binding.serverEdit.text.toString().trim()
@@ -91,6 +115,8 @@ class MailflareSignInActivity : AppActivity() {
     private fun busy(on: Boolean) {
         binding.progress.isVisible = on
         binding.signInButton.isEnabled = !on
+        binding.ssoButton.isEnabled = !on
+        binding.ssoPostButton.isEnabled = !on
     }
 
     private fun signIn() {
