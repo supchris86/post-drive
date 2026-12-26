@@ -1275,6 +1275,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     maybeAddImageViewerActivityExtras(this, path, mimeType)
                 }
                 .let {
+                    // Post Drive: PDFs open in the built-in PDF viewer (GrapheneOS PdfViewer) on Android 8+.
+                    if (!withChooser && mimeType == MimeType.PDF && android.os.Build.VERSION.SDK_INT >= 26) {
+                        return@let it.setClassName(requireContext(), "app.grapheneos.pdfviewer.PdfViewer")
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
                     if (withChooser) {
                         it.withChooser(
                             EditFileActivity::class.createIntent()

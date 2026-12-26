@@ -36,3 +36,7 @@ viewer and more. See [README-MaterialFiles.md](README-MaterialFiles.md) for Mate
 Release signing reads `signing.properties` (see `signing.properties.example`) or the `STORE_FILE`, `STORE_PASSWORD`,
 `KEY_ALIAS` and `KEY_PASSWORD` environment variables; without them the release build is unsigned. CI
 (`.github/workflows/android.yml`) builds the debug APK, the release APK and the Play bundle.
+
+## PDF viewer
+
+PDFs open in the built-in viewer, [GrapheneOS PdfViewer](https://github.com/GrapheneOS/PdfViewer) (MIT; pdf.js, Apache-2.0), in the `pdfviewer` module: the document is drawn by pdf.js in a locked-down WebView (no network, no PDF JavaScript). Long-press a PDF and choose Open with to use another app.

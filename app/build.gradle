@@ -21,8 +21,8 @@ android {
         // Not supporting the ACCESS_LOCAL_NETWORK runtime permission yet.
         //noinspection OldTargetApi
         targetSdk 36
-        versionCode 3
-        versionName '1.1.0'
+        versionCode 4
+        versionName '1.2.0'
         resValue 'string', 'app_version', versionName + ' (' + versionCode + ')'
         buildConfigField 'String', 'FILE_PROVIDIER_AUTHORITY', 'APPLICATION_ID + ".file_provider"'
         resValue 'string', 'app_provider_authority', applicationId + '.app_provider'
@@ -103,6 +103,8 @@ dependencies {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    // Post Drive: PDFs open in GrapheneOS PdfViewer (the :pdfviewer module; Android 8+).
+    implementation project(':pdfviewer')
     // Post Drive: Material 3 Expressive shapes.
     implementation "androidx.graphics:graphics-shapes:1.0.1"
 

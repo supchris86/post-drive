@@ -1,1 +1,3 @@
 include ':app'
+// GrapheneOS PdfViewer, for PDFs in Drive.
+include ':pdfviewer'

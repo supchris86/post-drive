@@ -26,6 +26,10 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "platforms;android-37.2" "build-tools;37.0.0" "ndk;30.0.16248370" > /dev/null
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+      # The PDF viewer's page (pdf.js) is bundled with esbuild during the build.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         run: ./gradlew :app:assembleDebug :app:assembleRelease :app:bundleRelease
