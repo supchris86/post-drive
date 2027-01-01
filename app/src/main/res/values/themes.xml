@@ -8,6 +8,9 @@
 <resources>
 
     <style name="Platform.V23.Theme.MaterialFiles" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Google Sans Flex, Pixel's typeface, for every text in the app -->
+        <item name="android:fontFamily">@font/google_sans_flex</item>
+        <item name="fontFamily">@font/google_sans_flex</item>
         <item name="colorPrimaryDark">@color/system_window_scrim</item>
         <item name="android:windowLightStatusBar">?isLightTheme</item>
     </style>
